@@ -100,70 +100,60 @@
    "anuncios": 469,
    "pct_piso_entero": 1.0,
    "pct_centro": 0.192,
-   "pct_con_licencia": 0.631,
    "precio_mediano": 163.08
   },
   "Gestor B": {
    "anuncios": 463,
    "pct_piso_entero": 1.0,
    "pct_centro": 0.423,
-   "pct_con_licencia": 0.812,
    "precio_mediano": 136.615
   },
   "Gestor C": {
    "anuncios": 423,
    "pct_piso_entero": 1.0,
    "pct_centro": 0.392,
-   "pct_con_licencia": 0.735,
    "precio_mediano": 242.25
   },
   "Gestor D": {
    "anuncios": 218,
    "pct_piso_entero": 0.33,
    "pct_centro": 0.358,
-   "pct_con_licencia": 0.615,
    "precio_mediano": 44.815
   },
   "Gestor E": {
    "anuncios": 200,
    "pct_piso_entero": 0.01,
    "pct_centro": 0.17,
-   "pct_con_licencia": 0.0,
    "precio_mediano": 26.16
   },
   "Gestor F": {
    "anuncios": 186,
    "pct_piso_entero": 0.984,
    "pct_centro": 0.328,
-   "pct_con_licencia": 0.806,
    "precio_mediano": 84.1
   },
   "Gestor G": {
    "anuncios": 179,
    "pct_piso_entero": 1.0,
    "pct_centro": 0.687,
-   "pct_con_licencia": 0.866,
    "precio_mediano": 239.81
   },
   "Gestor H": {
    "anuncios": 172,
    "pct_piso_entero": 0.0,
    "pct_centro": 0.256,
-   "pct_con_licencia": 0.0,
    "precio_mediano": 30.57
   },
   "Gestor I": {
    "anuncios": 129,
    "pct_piso_entero": 0.767,
    "pct_centro": 0.101,
-   "pct_con_licencia": 0.31,
    "precio_mediano": 123.1
   },
   "Gestor J": {
    "anuncios": 121,
    "pct_piso_entero": 0.992,
    "pct_centro": 0.488,
-   "pct_con_licencia": 0.149,
    "precio_mediano": 131.4
   }
  },
@@ -285,88 +275,98 @@
   "Mediano (6-20)": 180.0,
   "Gran gestor (>20)": 132.0
  },
- "licencias": {
-  "Con número de registro": {
-   "p": 0.422822,
-   "lo": 0.416453,
-   "hi": 0.429192,
-   "x": 9771,
-   "n": 23109
+ "comprobacion_I_igual_PxO": 1.0,
+ "descomp_varianza": {
+  "n": 11261,
+  "var_lnI": 1.245166,
+  "pct_precio": 0.231819,
+  "pct_ocupacion": 0.818657,
+  "pct_covarianza": -0.050476,
+  "corr_lnP_lnO": -0.057933
+ },
+ "pct_ocupacion_en_tope": 0.298286,
+ "ocupacion_tope": 255,
+ "comparaciones_ingresos": {
+  "Centro frente a fuera de la M-30": {
+   "n1": 5372,
+   "n2": 2369,
+   "ingresos": 1.678805,
+   "precio": 1.484269,
+   "ocupacion": 1.131067,
+   "peso_precio": 0.762277
   },
-  "Declarado exento": {
-   "p": 0.095461,
-   "lo": 0.091672,
-   "hi": 0.099249,
-   "x": 2206,
-   "n": 23109
-  },
-  "Número de relleno (ceros)": {
-   "p": 0.002423,
-   "lo": 0.001789,
-   "hi": 0.003057,
-   "x": 56,
-   "n": 23109
-  },
-  "Otro texto": {
-   "p": 0.007054,
-   "lo": 0.005975,
-   "hi": 0.008133,
-   "x": 163,
-   "n": 23109
-  },
-  "Sin licencia declarada": {
-   "p": 0.47224,
-   "lo": 0.465804,
-   "hi": 0.478677,
-   "x": 10913,
-   "n": 23109
+  "Gran gestor frente a particular": {
+   "n1": 3646,
+   "n2": 2405,
+   "ingresos": 0.950839,
+   "precio": 1.08995,
+   "ocupacion": 0.872368,
+   "peso_precio": -1.708595
   }
  },
- "licencias_por_perfil": {
-  "Particular (1)": {
-   "Con número de registro": 0.3599,
-   "Declarado exento": 0.0905,
-   "Número de relleno (ceros)": 0.001,
-   "Otro texto": 0.0075,
-   "Sin licencia declarada": 0.5411
+ "ingresos_por_tramo": {
+  "< 1 km": {
+   "n": 4449.0,
+   "ingresos": 32775.0,
+   "precio": 201.67,
+   "ocupacion": 180.0
   },
-  "Pequeño (2-5)": {
-   "Con número de registro": 0.3643,
-   "Declarado exento": 0.1164,
-   "Número de relleno (ceros)": 0.0009,
-   "Otro texto": 0.0123,
-   "Sin licencia declarada": 0.506
+  "1–3 km": {
+   "n": 3061.0,
+   "ingresos": 25956.0,
+   "precio": 184.04,
+   "ocupacion": 144.0
   },
-  "Mediano (6-20)": {
-   "Con número de registro": 0.3903,
-   "Declarado exento": 0.1067,
-   "Número de relleno (ceros)": 0.008,
-   "Otro texto": 0.0082,
-   "Sin licencia declarada": 0.4868
+  "3–6 km": {
+   "n": 2797.0,
+   "ingresos": 21924.0,
+   "precio": 147.63,
+   "ocupacion": 162.0
   },
-  "Gran gestor (>20)": {
-   "Con número de registro": 0.5457,
-   "Declarado exento": 0.0759,
-   "Número de relleno (ceros)": 0.0012,
-   "Otro texto": 0.0017,
-   "Sin licencia declarada": 0.3755
+  "> 6 km": {
+   "n": 954.0,
+   "ingresos": 18220.0,
+   "precio": 141.725,
+   "ocupacion": 138.0
   }
  },
- "licencias_centro_vs_resto": {
-  "Resto": {
-   "Con número de registro": 0.3899,
-   "Declarado exento": 0.1041,
-   "Número de relleno (ceros)": 0.0025,
-   "Otro texto": 0.0061,
-   "Sin licencia declarada": 0.4973
+ "potencia": {
+  "xmin": 5,
+  "alfa": 2.266381,
+  "se": 0.045286,
+  "n": 782,
+  "ks": 0.011114,
+  "lo": 2.177621,
+  "hi": 2.355141
+ },
+ "potencia_xmin2": {
+  "xmin": 2,
+  "alfa": 2.09777,
+  "se": 0.021591,
+  "n": 2585,
+  "ks": 0.014207
+ },
+ "potencia_prediccion": {
+  "20": {
+   "previstos": 122.108971,
+   "observados": 129
   },
-  "Centro": {
-   "Con número de registro": 0.4696,
-   "Declarado exento": 0.0832,
-   "Número de relleno (ceros)": 0.0023,
-   "Otro texto": 0.0084,
-   "Sin licencia declarada": 0.4366
+  "50": {
+   "previstos": 37.532476,
+   "observados": 34
+  },
+  "100": {
+   "previstos": 15.503079,
+   "observados": 12
+  },
+  "200": {
+   "previstos": 6.424203,
+   "observados": 5
+  },
+  "400": {
+   "previstos": 2.666318,
+   "observados": 3
   }
  },
- "licencias_activos": 0.507291
+ "potencia_factor_al_duplicar": 2.405573
 }

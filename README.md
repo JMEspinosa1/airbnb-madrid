@@ -13,8 +13,8 @@ buena parte de los pisos está en manos de unos pocos anfitriones con muchos anu
 
 Este proyecto comprueba esas ideas con datos. Analiza todos los anuncios de Airbnb publicados en
 el municipio de Madrid entre el 19 y el 22 de septiembre de 2026, junto con los 1,5 millones de
-reseñas que han recibido, para responder a cuatro preguntas: cómo ha crecido la actividad, quién
-controla la oferta, dónde se concentra y qué determina el precio de una noche.
+reseñas que han recibido, para responder a cinco preguntas: cómo ha crecido la actividad, quién
+controla la oferta, dónde se concentra, qué determina el precio de una noche y cuánto se gana.
 
 <p align="center">
   <img src="figures/00_mapa_anuncios.png" width="80%" /><br>
@@ -26,7 +26,8 @@ controla la oferta, dónde se concentra y qué determina el precio de una noche.
 
 1. **El 7 % de los anfitriones gestiona la mitad de los anuncios.** De 8.704 anfitriones,
    609 tienen más de cinco anuncios y suman el 50 % de la oferta. Solo 88 anfitriones (el 1 %)
-   reúnen el 27 % de los anuncios, y el mayor de ellos tiene 469.
+   reúnen el 27 % de los anuncios, y el mayor de ellos tiene 469. El reparto sigue una ley de
+   potencias, como la riqueza o los seguidores en redes sociales.
 2. **El dinero está todavía más concentrado que los anuncios.** El 10 % de los anfitriones
    se lleva el 62 % de los ingresos estimados (índice de Gini de 0,72, frente a 0,56 en anuncios).
 3. **El 41 % de los anuncios está en el distrito Centro, que ocupa menos del 1 % de la
@@ -35,9 +36,10 @@ controla la oferta, dónde se concentra y qué determina el precio de una noche.
 4. **A igualdad de piso, los grandes gestores cobran un 12 % más.** Comparando pisos con la
    misma capacidad, dormitorios, baños, ubicación y valoración, los anfitriones con más de 20
    anuncios piden un 11,8 % más por noche que los particulares (IC 95 %: 9–14 %).
-5. **Menos de la mitad de los anuncios declara un número de registro.** El 42 % muestra un
-   número de licencia, el 47 % no declara nada y el 10 % se declara exento. Los grandes
-   gestores declaran número más a menudo (55 %) que los particulares (36 %).
+5. **Lo que decide cuánto gana un piso es la ocupación, no el precio.** Las noches ocupadas
+   explican el 82 % de las diferencias de ingresos entre pisos, y el precio solo el 23 %. Los
+   grandes gestores cobran un 9 % más por noche, pero llenan un 13 % menos de noches y acaban
+   ingresando un 5 % menos por piso.
 
 ## Contenido
 
@@ -47,8 +49,8 @@ controla la oferta, dónde se concentra y qué determina el precio de una noche.
 | [2. Concentración](#2-quién-controla-la-oferta) | Quién tiene los anuncios y quién se lleva los ingresos |
 | [3. Geografía](#3-dónde-están) | Mapa de densidad por barrio |
 | [4. Precio](#4-qué-determina-el-precio) | Regresión: cuánto pesa cada característica |
-| [5. Ingresos](#5-cuánto-se-gana) | Ingresos y ocupación estimados |
-| [6. Licencias](#6-licencias-declaradas) | Qué declaran los anuncios |
+| [5. Ingresos](#5-cuánto-se-gana) | Ingresos estimados y descomposición en precio × ocupación |
+| [6. Ley de potencias](#6-sigue-el-reparto-una-ley-de-potencias) | Ajuste de una distribución de Pareto al número de anuncios por anfitrión |
 | [Metodología](#metodología-y-limitaciones) | Limpieza, decisiones y limitaciones |
 
 ---
@@ -114,28 +116,86 @@ fijas las demás:
 
 ### 5. Cuánto se gana
 
+![Ingresos](figures/07_ingresos.png)
+
 Según las estimaciones de Inside Airbnb, un piso entero activo ingresa una mediana de
 **26.240 € al año** (la mitad central, entre 11.087 € y 43.044 €), con unas 162 noches
-ocupadas. La ocupación estimada de los grandes gestores es menor (132 noches) que la de los
-anfitriones pequeños (182).
+ocupadas. Cerca de Sol se gana casi el doble que en la periferia: 32.775 € de mediana a menos
+de 1 km, frente a 18.220 € a más de 6 km.
+
+**De dónde salen los ingresos.** Inside Airbnb estima los ingresos anuales como el precio por
+noche por las noches ocupadas, $I = P \times O$. Al tomar logaritmos, el producto se convierte en
+una suma, $\ln I = \ln P + \ln O$, y la varianza se puede repartir entre los dos factores:
+
+$$\mathrm{Var}(\ln I) = \mathrm{Var}(\ln P) + \mathrm{Var}(\ln O) + 2\,\mathrm{Cov}(\ln P, \ln O)$$
+
+En los 11.261 pisos enteros activos con ocupación estimada, la **ocupación explica el 82 %** de
+la varianza de los ingresos, el **precio el 23 %**, y la covarianza resta un 5 %. El precio y
+la ocupación casi no están relacionados (correlación de −0,06): lo que separa a un piso que
+gana mucho de uno que gana poco no es lo que cobra por noche, sino cuántas noches llena.
+
+**Comparaciones entre grupos.** La misma identidad se cumple para las medias geométricas, así
+que el cociente de ingresos entre dos grupos es exactamente el producto de los cocientes de
+precio y de ocupación:
+
+| Comparación | Ingresos | = Precio | × Ocupación |
+|---|---:|---:|---:|
+| Centro frente a distritos fuera de la M-30 | ×1,68 | ×1,48 | ×1,13 |
+| Gran gestor frente a particular | ×0,95 | ×1,09 | ×0,87 |
+
+- Un piso del distrito Centro ingresa un 68 % más que uno de fuera de la M-30, y tres cuartas
+  partes de esa ventaja (el 76 %, medido en logaritmos) se deben al precio.
+- Los grandes gestores cobran un 9 % más por noche, pero llenan un 13 % menos de noches, así
+  que acaban ingresando un 5 % menos por piso. Su negocio está en el volumen, no en exprimir
+  cada piso.
 
 > Los ingresos y la ocupación son estimaciones de Inside Airbnb a partir de las reseñas y el
-> precio publicado, no datos reales de facturación.
+> precio publicado, no datos reales de facturación. La ocupación estimada tiene un máximo de
+> 255 noches, que alcanza el 30 % de los pisos, así que las diferencias en la parte alta están
+> infravaloradas.
 
-### 6. Licencias declaradas
+### 6. ¿Sigue el reparto una ley de potencias?
 
-![Licencias por perfil](figures/07_licencias_perfil.png)
+![Ley de potencias](figures/08_ley_potencias.png)
 
-| Lo que declara el anuncio | % de anuncios |
-|---|---:|
-| Un número de registro (nacional o regional) | 42,3 % |
-| Que está exento | 9,5 % |
-| Nada | 47,2 % |
-| Un número formado solo por ceros | 0,2 % |
-| Otro texto | 0,7 % |
+Muchos fenómenos muy desiguales, como la riqueza, el tamaño de las ciudades o los seguidores en
+redes sociales, siguen una **ley de potencias**: la proporción de casos con un valor de al menos
+$x$ cae como una potencia de $x$,
 
-Entre los anuncios activos, el 51 % declara un número de registro. No declarar una licencia
-en Airbnb no implica que el piso sea ilegal: aquí solo se analiza lo que publica cada anuncio.
+$$P(X \geq x) = \left(\frac{x}{x_{\min}}\right)^{-(\alpha-1)}, \qquad x \geq x_{\min}.$$
+
+En una gráfica con los dos ejes en escala logarítmica, esta relación es una línea recta de
+pendiente $-(\alpha-1)$. El exponente se estima por máxima verosimilitud, con la aproximación
+discreta de [Clauset, Shalizi y Newman (2009)](https://arxiv.org/abs/0706.1062):
+
+$$\hat\alpha = 1 + n\left[\sum_{i=1}^{n} \ln\frac{x_i}{x_{\min} - \tfrac{1}{2}}\right]^{-1},
+\qquad \mathrm{EE}(\hat\alpha) = \frac{\hat\alpha - 1}{\sqrt{n}},$$
+
+y el umbral $x_{\min}$ se elige como el que minimiza la distancia de Kolmogorov-Smirnov entre
+los datos y el modelo.
+
+**Resultado.** A partir de $x_{\min} = 5$ anuncios (782 anfitriones), el número de anuncios por
+anfitrión sigue una ley de potencias con **α = 2,27** (IC 95 %: 2,18–2,36). La distancia de
+Kolmogorov-Smirnov es de solo 0,011: los datos se separan del modelo como mucho 1,1 puntos
+porcentuales. El modelo predice bien incluso a los mayores gestores:
+
+| Anfitriones con al menos… | 20 anuncios | 50 | 100 | 200 | 400 |
+|---|---:|---:|---:|---:|---:|
+| Previstos por el modelo | 122 | 38 | 16 | 6 | 3 |
+| Observados | 129 | 34 | 12 | 5 | 3 |
+
+**Qué significa.**
+- Cada vez que se duplica el número de anuncios, la proporción de anfitriones que llega a esa
+  cifra se divide por $2^{\alpha-1} \approx 2{,}4$.
+- Con $2 < \alpha < 3$, la media existe pero la varianza teórica es infinita. Por eso la media
+  de anuncios por anfitrión (2,65) describe mal a casi todos: la mediana es 1, y unos pocos
+  gestores enormes tiran de la media hacia arriba.
+- La concentración del apartado 2 no es una anomalía de unos pocos casos: es la forma natural
+  de un mercado que sigue esta ley.
+
+> El ajuste es muy bueno, pero no se ha comparado formalmente con otras distribuciones de cola
+> larga (como la lognormal), así que la ley de potencias debe leerse como una buena
+> descripción de los datos, no como una ley demostrada.
 
 ---
 

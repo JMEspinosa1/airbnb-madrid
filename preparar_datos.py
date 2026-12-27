@@ -36,30 +36,6 @@ def banos(texto):
     return float(m.group()) if m else np.nan
 
 
-def tipo_licencia(texto):
-    """Clasifica el campo de licencia que declara el anfitrión.
-
-    Busca números de registro nacionales (ES + 4 letras + dígitos) y
-    regionales de la Comunidad de Madrid (VT-xxxx, AM-xxxx...). Un número formado solo
-    por ceros se considera de relleno.
-    """
-    if not isinstance(texto, str) or not texto.strip():
-        return "Sin licencia declarada"
-    t = texto.lower()
-    nacionales = re.findall(r"es[a-z]{4}([0-9a-z]{10,})", t)
-    # regionales: VT (vivienda turística), AM (apartamento), HM/HS (hostales)...
-    regionales = re.findall(r"\b(?:vt|am|hm|hs|ht|tr)-?(\d+)", t)
-    validos = ([n for n in nacionales if re.search(r"[1-9]", n)]
-               + [n for n in regionales if int(n) > 0])
-    if validos:
-        return "Con número de registro"
-    if nacionales or regionales:
-        return "Número de relleno (ceros)"
-    if "exempt" in t:
-        return "Declarado exento"
-    return "Otro texto"
-
-
 def main():
     d = pd.read_csv(RAW / "listings.csv.gz", low_memory=False)
 
@@ -86,7 +62,6 @@ def main():
         "anuncios_anfitrion": d["calculated_host_listings_count"],
         "ocupacion_est": d["estimated_occupancy_l365d"],
         "ingresos_est": d["estimated_revenue_l365d"],
-        "licencia_texto": d["license"],
         "primera_resena": pd.to_datetime(d["first_review"]),
     })
 
@@ -102,7 +77,6 @@ def main():
                                  "Mediano (6-20)", "Gran gestor (>20)"])
     a["profesional"] = a["anuncios_anfitrion"] > 5
     a["dist_sol_km"] = distancia_km(a["lat"], a["lon"], *SOL)
-    a["licencia"] = a["licencia_texto"].map(tipo_licencia)
 
     # Precio válido: se descartan solo los precios de menos de 15 euros, que no
     # son creíbles. Los precios altos se conservan todos.
