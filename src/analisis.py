@@ -147,7 +147,6 @@ top = (a.groupby("host_id")
          .agg(anuncios=("id", "size"),
               pct_piso_entero=("tipo", lambda s: (s == "Piso entero").mean()),
               pct_centro=("distrito", lambda s: (s == "Centro").mean()),
-              pct_con_licencia=("licencia", lambda s: (s == "Con número de registro").mean()),
               precio_mediano=("precio", "median"))
          .sort_values("anuncios", ascending=False).head(10))
 top.index = [f"Gestor {chr(65 + i)}" for i in range(len(top))]
@@ -294,7 +293,7 @@ ax.set_title("Qué encarece un piso entero")
 guardar(fig, "06_precio_regresion")
 
 # =====================================================================
-# 5. Ingresos estimados (Inside Airbnb: precio x noches ocupadas estimadas)
+# 5. Ingresos estimados (Inside Airbnb: ingresos = precio x noches ocupadas)
 # =====================================================================
 act = a[a.activo & a.precio_valido & (a.tipo == "Piso entero")]
 CIF["ingresos_mediana_piso_activo"] = float(act.ingresos_est.median())
@@ -302,37 +301,119 @@ CIF["ingresos_q1_q3_piso_activo"] = [float(act.ingresos_est.quantile(.25)), floa
 CIF["ocupacion_mediana_piso_activo"] = float(act.ocupacion_est.median())
 CIF["ingresos_total_estimado"] = float(a.ingresos_est.sum())
 CIF["ingresos_por_perfil_mediana"] = {k: float(v) for k, v in
-                                    act.groupby("perfil", observed=False).ingresos_est.median().items()}
+                                      act.groupby("perfil", observed=False).ingresos_est.median().items()}
 CIF["ocupacion_por_perfil_mediana"] = {k: float(v) for k, v in
-                                     act.groupby("perfil", observed=False).ocupacion_est.median().items()}
+                                       act.groupby("perfil", observed=False).ocupacion_est.median().items()}
+
+# Descomposición: como I = P x O, ln I = ln P + ln O, y por tanto
+#   Var(ln I) = Var(ln P) + Var(ln O) + 2 Cov(ln P, ln O)
+# lo que permite repartir las diferencias de ingresos entre precio y ocupación.
+dc = act[(act.ocupacion_est > 0) & (act.ingresos_est > 0)]
+CIF["comprobacion_I_igual_PxO"] = float((dc.ingresos_est / (dc.precio * dc.ocupacion_est)).median())
+lI, lP, lO = np.log(dc.ingresos_est), np.log(dc.precio), np.log(dc.ocupacion_est)
+vI, vP, vO, cv2 = lI.var(), lP.var(), lO.var(), 2 * np.cov(lP, lO)[0, 1]
+CIF["descomp_varianza"] = dict(n=len(dc), var_lnI=float(vI), pct_precio=float(vP / vI),
+                               pct_ocupacion=float(vO / vI), pct_covarianza=float(cv2 / vI),
+                               corr_lnP_lnO=float(np.corrcoef(lP, lO)[0, 1]))
+CIF["pct_ocupacion_en_tope"] = float((dc.ocupacion_est >= dc.ocupacion_est.max()).mean())
+CIF["ocupacion_tope"] = int(dc.ocupacion_est.max())
+
+# Comparaciones entre grupos: el cociente de medias geométricas de los ingresos
+# es exactamente el producto de los cocientes de precio y de ocupación.
+gm = lambda v: float(np.exp(np.log(v).mean()))
+ALMENDRA = ["Centro", "Arganzuela", "Retiro", "Salamanca", "Chamartín", "Tetuán", "Chamberí"]
+comp = {}
+for nombre, m1, m2 in [("Centro frente a fuera de la M-30", dc.distrito == "Centro",
+                        ~dc.distrito.isin(ALMENDRA)),
+                       ("Gran gestor frente a particular", dc.perfil == "Gran gestor (>20)",
+                        dc.perfil == "Particular (1)")]:
+    A, B_ = dc[m1], dc[m2]
+    rI, rP, rO = (gm(A.ingresos_est) / gm(B_.ingresos_est), gm(A.precio) / gm(B_.precio),
+                  gm(A.ocupacion_est) / gm(B_.ocupacion_est))
+    comp[nombre] = dict(n1=len(A), n2=len(B_), ingresos=rI, precio=rP, ocupacion=rO,
+                        peso_precio=float(np.log(rP) / np.log(rI)))
+CIF["comparaciones_ingresos"] = comp
+
+# Ingresos por distancia a Sol
+dc = dc.assign(tramo=pd.cut(dc.dist_sol_km, [0, 1, 3, 6, np.inf],
+                            labels=["< 1 km", "1–3 km", "3–6 km", "> 6 km"], right=False))
+tr = dc.groupby("tramo", observed=True).agg(n=("id", "size"), ingresos=("ingresos_est", "median"),
+                                            precio=("precio", "median"), ocupacion=("ocupacion_est", "median"))
+CIF["ingresos_por_tramo"] = {k: {c: float(v[c]) for c in tr.columns} for k, v in tr.iterrows()}
+
+fig, ax = plt.subplots(1, 2, figsize=(7.6, 2.9), gridspec_kw=dict(width_ratios=[1, 1.15]))
+xx = np.arange(len(tr))
+ax[0].bar(xx, tr.ingresos / 1000, color=AZUL, width=0.6, edgecolor="white")
+for i, v in enumerate(tr.ingresos / 1000):
+    ax[0].text(i, v + 0.6, f"{v:.1f}".replace(".", ",") + " k€", ha="center", fontsize=8, color=TXT)
+ax[0].set_xticks(xx); ax[0].set_xticklabels(tr.index, fontsize=8)
+ax[0].set_ylabel("Ingresos anuales (miles de €)"); ax[0].grid(axis="x", visible=False)
+ax[0].set_xlabel("Distancia a la Puerta del Sol")
+ax[0].set_title("Ingreso mediano de un piso entero", fontsize=10)
+# reparto de la varianza de ln(ingresos)
+dv = CIF["descomp_varianza"]
+partes = [("Ocupación", dv["pct_ocupacion"], NARANJA), ("Precio", dv["pct_precio"], AZUL),
+          ("Covarianza", dv["pct_covarianza"], GRIS)]
+for i, (et, v, c) in enumerate(partes):
+    ax[1].barh(i, v * 100, color=c, height=0.55)
+    ax[1].text(max(v * 100, 0) + 2, i, f"{v * 100:.0f} %".replace("-", "−"), va="center",
+               ha="left", fontsize=8.5, color=TXT)
+ax[1].axvline(0, color=TXT2, lw=0.8)
+ax[1].set_yticks(range(3)); ax[1].set_yticklabels([p_[0] for p_ in partes])
+ax[1].invert_yaxis(); ax[1].set_xlim(-10, 100); ax[1].grid(axis="y", visible=False)
+ax[1].set_xlabel("% de la varianza de ln(ingresos)")
+ax[1].set_title("Qué explica las diferencias de ingresos", fontsize=10)
+fig.subplots_adjust(wspace=0.45)
+guardar(fig, "07_ingresos")
 
 # =====================================================================
-# 6. Licencias declaradas
+# 6. Ley de potencias: ¿sigue el reparto de anuncios una distribución de Pareto?
 # =====================================================================
-ORDEN_LIC = ["Con número de registro", "Declarado exento", "Número de relleno (ceros)",
-             "Otro texto", "Sin licencia declarada"]
-CIF["licencias"] = {k: ic_prop((a.licencia == k).sum(), len(a)) for k in ORDEN_LIC}
-lp = pd.crosstab(a.perfil, a.licencia, normalize="index").reindex(columns=ORDEN_LIC).fillna(0)
-CIF["licencias_por_perfil"] = lp.round(4).to_dict("index")
-lc = pd.crosstab(a.distrito == "Centro", a.licencia, normalize="index").reindex(columns=ORDEN_LIC).fillna(0)
-CIF["licencias_centro_vs_resto"] = {("Centro" if k else "Resto"): v for k, v in lc.round(4).to_dict("index").items()}
-CIF["licencias_activos"] = float((a.loc[a.activo, "licencia"] == "Con número de registro").mean())
+# Modelo: P(X >= x) = (x / x_min)^(1 - alfa) para x >= x_min.
+# Estimador de máxima verosimilitud (aproximación discreta de Clauset et al., 2009):
+#   alfa = 1 + n / sum(ln(x_i / (x_min - 0,5)))     ;   error típico = (alfa - 1) / sqrt(n)
+# x_min se elige minimizando la distancia de Kolmogorov-Smirnov entre datos y modelo.
+xh = hosts.anuncios.values.astype(float)
 
-fig, ax = plt.subplots(figsize=(6.8, 2.6))
-col_lic = [VERDE_AGUA, "#f2a600", NARANJA, "#c9c9c9", "#7a7a7a"]
-izq = np.zeros(len(lp))
-for c_, colr in zip(ORDEN_LIC, col_lic):
-    v = lp[c_].values * 100
-    ax.barh(range(len(lp)), v, left=izq, color=colr, edgecolor="white", linewidth=2, height=0.62, label=c_)
-    for i, (l_, w) in enumerate(zip(izq, v)):
-        if w >= 7:
-            ax.text(l_ + w / 2, i, f"{w:.0f} %", ha="center", va="center", fontsize=8,
-                    color="white" if colr in ("#7a7a7a", NARANJA) else TXT)
-    izq += v
-ax.set_yticks(range(len(lp))); ax.set_yticklabels(lp.index)
-ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("% de anuncios"); ax.grid(axis="y", visible=False)
-ax.legend(ncol=3, frameon=False, fontsize=7.5, loc="lower center", bbox_to_anchor=(0.42, 1.0))
-guardar(fig, "07_licencias_perfil")
+def ajuste_potencia(xmin):
+    t = xh[xh >= xmin]; n = len(t)
+    al = 1 + n / np.sum(np.log(t / (xmin - 0.5)))
+    v = np.unique(t)
+    emp = np.array([(t >= u).mean() for u in v])
+    mod = ((v - 0.5) / (xmin - 0.5)) ** (1 - al)
+    return dict(xmin=int(xmin), alfa=float(al), se=float((al - 1) / np.sqrt(n)), n=int(n),
+                ks=float(np.max(np.abs(emp - mod))))
+
+ajustes = [ajuste_potencia(m) for m in range(2, 21)]
+mejor = min(ajustes, key=lambda d: d["ks"])
+mejor["lo"], mejor["hi"] = mejor["alfa"] - 1.96 * mejor["se"], mejor["alfa"] + 1.96 * mejor["se"]
+CIF["potencia"] = mejor
+CIF["potencia_xmin2"] = ajustes[0]
+# Comprobación: anfitriones con al menos k anuncios, previstos frente a observados
+pred = {}
+for k in [20, 50, 100, 200, 400]:
+    pred[k] = dict(previstos=float(mejor["n"] * ((k - 0.5) / (mejor["xmin"] - 0.5)) ** (1 - mejor["alfa"])),
+                   observados=int((xh >= k).sum()))
+CIF["potencia_prediccion"] = pred
+CIF["potencia_factor_al_duplicar"] = float(2 ** (mejor["alfa"] - 1))
+
+fig, ax = plt.subplots(figsize=(5.2, 3.8))
+v = np.unique(xh)
+ccdf = np.array([(xh >= u).mean() for u in v])
+ax.scatter(v, ccdf * 100, s=14, color=AZUL, zorder=3, edgecolor="white", linewidth=0.4,
+           label="Datos (8.704 anfitriones)")
+xs = np.logspace(np.log10(mejor["xmin"]), np.log10(xh.max()), 50)
+frac_cola = mejor["n"] / len(xh)
+ax.plot(xs, frac_cola * ((xs - 0.5) / (mejor["xmin"] - 0.5)) ** (1 - mejor["alfa"]) * 100,
+        color=NARANJA, lw=2, label=f"Ley de potencias, α = {mejor['alfa']:.2f}".replace(".", ","))
+ax.set_xscale("log"); ax.set_yscale("log")
+ax.set_xlabel("Número de anuncios (x)")
+ax.set_ylabel("% de anfitriones con x anuncios o más")
+ax.set_yticks([0.01, 0.1, 1, 10, 100]); ax.set_yticklabels(["0,01", "0,1", "1", "10", "100"])
+ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 500]); ax.set_xticklabels([1, 2, 5, 10, 20, 50, 100, 200, 500])
+ax.legend(frameon=False, fontsize=8, loc="lower left")
+ax.set_title("El reparto sigue una ley de potencias")
+guardar(fig, "08_ley_potencias")
 
 # =====================================================================
 def limpio(o):
