@@ -1,0 +1,372 @@
+{
+ "n_anuncios": 23109,
+ "n_anfitriones": 8704,
+ "n_activos": 16115,
+ "pct_piso_entero": 0.700247,
+ "pct_piso_entero_activos": 0.76103,
+ "resenas_total": 1524765,
+ "resenas_por_anio": {
+  "2010": 2,
+  "2011": 138,
+  "2012": 627,
+  "2013": 1663,
+  "2014": 4745,
+  "2015": 11706,
+  "2016": 21643,
+  "2017": 37760,
+  "2018": 56863,
+  "2019": 81159,
+  "2020": 25872,
+  "2021": 58170,
+  "2022": 130859,
+  "2023": 184279,
+  "2024": 254818,
+  "2025": 332566,
+  "2026": 321895
+ },
+ "resenas_ene_sep": {
+  "2025": 226350,
+  "2026": 321895
+ },
+ "crec_ene_sep_26_vs_25": 0.422112,
+ "crec_2019_2025": 3.097709,
+ "pct_resenas_pro": {
+  "2015": 0.307791,
+  "2016": 0.28485,
+  "2017": 0.282362,
+  "2018": 0.301672,
+  "2019": 0.326396,
+  "2020": 0.415662,
+  "2021": 0.493846,
+  "2022": 0.430448,
+  "2023": 0.409938,
+  "2024": 0.402805,
+  "2025": 0.437823,
+  "2026": 0.509818
+ },
+ "gini_anuncios": 0.563183,
+ "top1_anuncios": 0.267212,
+ "top10_anuncios": 0.553118,
+ "n_top1": 88,
+ "pct_anfitriones_mas5": 0.069968,
+ "pct_anuncios_mas5": 0.500281,
+ "n_anfitriones_mas20": 122,
+ "pct_anuncios_mas20": 0.300359,
+ "max_anuncios": 469,
+ "pct_anuncios_particulares": 0.264789,
+ "pct_anfitriones_particulares": 0.70301,
+ "gini_ingresos": 0.721351,
+ "top10_ingresos": 0.618592,
+ "top1_ingresos": 0.26127,
+ "perfil": {
+  "Particular (1)": {
+   "anuncios": 6119,
+   "pct_anuncios": 0.264789,
+   "pct_ingresos": 0.206703
+  },
+  "Pequeño (2-5)": {
+   "anuncios": 5429,
+   "pct_anuncios": 0.23493,
+   "pct_ingresos": 0.256616
+  },
+  "Mediano (6-20)": {
+   "anuncios": 4620,
+   "pct_anuncios": 0.199922,
+   "pct_ingresos": 0.244249
+  },
+  "Gran gestor (>20)": {
+   "anuncios": 6941,
+   "pct_anuncios": 0.300359,
+   "pct_ingresos": 0.292432
+  }
+ },
+ "anfitriones_por_perfil": {
+  "Particular (1)": 6119,
+  "Pequeño (2-5)": 1976,
+  "Mediano (6-20)": 487,
+  "Gran gestor (>20)": 122
+ },
+ "ubicacion_top": {
+  "Madrid, Spain": 0.560604,
+  "No indicado": 0.3403,
+  "Barcelona, Spain": 0.032628,
+  "Spain": 0.006664,
+  "London, United Kingdom": 0.003419,
+  "Las Rozas, Spain": 0.002034
+ },
+ "pct_anuncios_anfitrion_barcelona": 0.032628,
+ "top10_gestores": {
+  "Gestor A": {
+   "anuncios": 469,
+   "pct_piso_entero": 1.0,
+   "pct_centro": 0.192,
+   "pct_con_licencia": 0.631,
+   "precio_mediano": 163.08
+  },
+  "Gestor B": {
+   "anuncios": 463,
+   "pct_piso_entero": 1.0,
+   "pct_centro": 0.423,
+   "pct_con_licencia": 0.812,
+   "precio_mediano": 136.615
+  },
+  "Gestor C": {
+   "anuncios": 423,
+   "pct_piso_entero": 1.0,
+   "pct_centro": 0.392,
+   "pct_con_licencia": 0.735,
+   "precio_mediano": 242.25
+  },
+  "Gestor D": {
+   "anuncios": 218,
+   "pct_piso_entero": 0.33,
+   "pct_centro": 0.358,
+   "pct_con_licencia": 0.615,
+   "precio_mediano": 44.815
+  },
+  "Gestor E": {
+   "anuncios": 200,
+   "pct_piso_entero": 0.01,
+   "pct_centro": 0.17,
+   "pct_con_licencia": 0.0,
+   "precio_mediano": 26.16
+  },
+  "Gestor F": {
+   "anuncios": 186,
+   "pct_piso_entero": 0.984,
+   "pct_centro": 0.328,
+   "pct_con_licencia": 0.806,
+   "precio_mediano": 84.1
+  },
+  "Gestor G": {
+   "anuncios": 179,
+   "pct_piso_entero": 1.0,
+   "pct_centro": 0.687,
+   "pct_con_licencia": 0.866,
+   "precio_mediano": 239.81
+  },
+  "Gestor H": {
+   "anuncios": 172,
+   "pct_piso_entero": 0.0,
+   "pct_centro": 0.256,
+   "pct_con_licencia": 0.0,
+   "precio_mediano": 30.57
+  },
+  "Gestor I": {
+   "anuncios": 129,
+   "pct_piso_entero": 0.767,
+   "pct_centro": 0.101,
+   "pct_con_licencia": 0.31,
+   "precio_mediano": 123.1
+  },
+  "Gestor J": {
+   "anuncios": 121,
+   "pct_piso_entero": 0.992,
+   "pct_centro": 0.488,
+   "pct_con_licencia": 0.149,
+   "precio_mediano": 131.4
+  }
+ },
+ "pct_anuncios_top10_gestores": 0.110779,
+ "barrios_mas_densos": {
+  "Sol": {
+   "anuncios": 1277,
+   "km2": 0.45,
+   "por_km2": 2869
+  },
+  "Embajadores": {
+   "anuncios": 2416,
+   "km2": 1.03,
+   "por_km2": 2338
+  },
+  "Universidad": {
+   "anuncios": 1916,
+   "km2": 0.95,
+   "por_km2": 2022
+  },
+  "Cortes": {
+   "anuncios": 1061,
+   "km2": 0.59,
+   "por_km2": 1792
+  },
+  "Justicia": {
+   "anuncios": 1174,
+   "km2": 0.74,
+   "por_km2": 1582
+  }
+ },
+ "n_barrios": 128,
+ "n_barrios_sin_anuncios": 0,
+ "pct_top4_barrios": 0.316327,
+ "barrios_mitad": 11,
+ "pct_distrito_centro": 0.413043,
+ "km2_centro": 5.231292,
+ "pct_superficie_centro": 0.008656,
+ "reg_n": 12014,
+ "reg_r2": 0.410053,
+ "reg_efectos": {
+  "+1 huésped de capacidad": {
+   "pct": 7.040569,
+   "lo": 6.290051,
+   "hi": 7.796387
+  },
+  "+1 dormitorio": {
+   "pct": 9.574812,
+   "lo": 7.954753,
+   "hi": 11.219183
+  },
+  "+1 baño": {
+   "pct": 17.256194,
+   "lo": 15.075926,
+   "hi": 19.477771
+  },
+  "A 1-3 km de Sol (vs <1 km)": {
+   "pct": -7.252939,
+   "lo": -9.045982,
+   "hi": -5.424548
+  },
+  "A 3-6 km de Sol (vs <1 km)": {
+   "pct": -25.056003,
+   "lo": -26.479808,
+   "hi": -23.604625
+  },
+  "A más de 6 km de Sol (vs <1 km)": {
+   "pct": -30.592958,
+   "lo": -32.500685,
+   "hi": -28.631313
+  },
+  "+1 punto de valoración (de 5)": {
+   "pct": 8.756587,
+   "lo": 6.300693,
+   "hi": 11.269221
+  },
+  "Superanfitrión": {
+   "pct": 4.894111,
+   "lo": 3.129642,
+   "hi": 6.688769
+  },
+  "Anfitrión pequeño (vs particular)": {
+   "pct": -0.326692,
+   "lo": -2.524311,
+   "hi": 1.920472
+  },
+  "Anfitrión mediano (vs particular)": {
+   "pct": 4.595828,
+   "lo": 2.113013,
+   "hi": 7.13901
+  },
+  "Gran gestor (vs particular)": {
+   "pct": 11.783653,
+   "lo": 9.470848,
+   "hi": 14.14532
+  },
+  "Alquiler por meses (≥30 noches)": {
+   "pct": -38.427556,
+   "lo": -40.107126,
+   "hi": -36.700886
+  }
+ },
+ "ingresos_mediana_piso_activo": 26240.0,
+ "ingresos_q1_q3_piso_activo": [
+  11087.0,
+  43044.0
+ ],
+ "ocupacion_mediana_piso_activo": 162.0,
+ "ingresos_total_estimado": 406597852.0,
+ "ingresos_por_perfil_mediana": {
+  "Particular (1)": 24968.0,
+  "Pequeño (2-5)": 28896.0,
+  "Mediano (6-20)": 27840.0,
+  "Gran gestor (>20)": 23310.5
+ },
+ "ocupacion_por_perfil_mediana": {
+  "Particular (1)": 156.0,
+  "Pequeño (2-5)": 182.0,
+  "Mediano (6-20)": 180.0,
+  "Gran gestor (>20)": 132.0
+ },
+ "licencias": {
+  "Con número de registro": {
+   "p": 0.422822,
+   "lo": 0.416453,
+   "hi": 0.429192,
+   "x": 9771,
+   "n": 23109
+  },
+  "Declarado exento": {
+   "p": 0.095461,
+   "lo": 0.091672,
+   "hi": 0.099249,
+   "x": 2206,
+   "n": 23109
+  },
+  "Número de relleno (ceros)": {
+   "p": 0.002423,
+   "lo": 0.001789,
+   "hi": 0.003057,
+   "x": 56,
+   "n": 23109
+  },
+  "Otro texto": {
+   "p": 0.007054,
+   "lo": 0.005975,
+   "hi": 0.008133,
+   "x": 163,
+   "n": 23109
+  },
+  "Sin licencia declarada": {
+   "p": 0.47224,
+   "lo": 0.465804,
+   "hi": 0.478677,
+   "x": 10913,
+   "n": 23109
+  }
+ },
+ "licencias_por_perfil": {
+  "Particular (1)": {
+   "Con número de registro": 0.3599,
+   "Declarado exento": 0.0905,
+   "Número de relleno (ceros)": 0.001,
+   "Otro texto": 0.0075,
+   "Sin licencia declarada": 0.5411
+  },
+  "Pequeño (2-5)": {
+   "Con número de registro": 0.3643,
+   "Declarado exento": 0.1164,
+   "Número de relleno (ceros)": 0.0009,
+   "Otro texto": 0.0123,
+   "Sin licencia declarada": 0.506
+  },
+  "Mediano (6-20)": {
+   "Con número de registro": 0.3903,
+   "Declarado exento": 0.1067,
+   "Número de relleno (ceros)": 0.008,
+   "Otro texto": 0.0082,
+   "Sin licencia declarada": 0.4868
+  },
+  "Gran gestor (>20)": {
+   "Con número de registro": 0.5457,
+   "Declarado exento": 0.0759,
+   "Número de relleno (ceros)": 0.0012,
+   "Otro texto": 0.0017,
+   "Sin licencia declarada": 0.3755
+  }
+ },
+ "licencias_centro_vs_resto": {
+  "Resto": {
+   "Con número de registro": 0.3899,
+   "Declarado exento": 0.1041,
+   "Número de relleno (ceros)": 0.0025,
+   "Otro texto": 0.0061,
+   "Sin licencia declarada": 0.4973
+  },
+  "Centro": {
+   "Con número de registro": 0.4696,
+   "Declarado exento": 0.0832,
+   "Número de relleno (ceros)": 0.0023,
+   "Otro texto": 0.0084,
+   "Sin licencia declarada": 0.4366
+  }
+ },
+ "licencias_activos": 0.507291
+}

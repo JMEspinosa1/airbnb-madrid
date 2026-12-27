@@ -4,7 +4,23 @@
 Un análisis de los 23.109 anuncios de Airbnb publicados en la ciudad en septiembre de 2026,
 con datos abiertos de [Inside Airbnb](https://insideairbnb.com/madrid/).
 
-![Pocos anfitriones concentran la oferta](figures/02_concentracion.png)
+## Introducción
+
+El alquiler turístico es uno de los temas más debatidos en Madrid por su relación con el precio
+de la vivienda y con la vida en los barrios del centro. En ese debate se repiten varias ideas:
+que dormir en el centro es mucho más caro, que Airbnb ya no consiste en compartir tu casa o que
+buena parte de los pisos está en manos de unos pocos anfitriones con muchos anuncios.
+
+Este proyecto comprueba esas ideas con datos. Analiza todos los anuncios de Airbnb publicados en
+el municipio de Madrid entre el 19 y el 22 de septiembre de 2026, junto con los 1,5 millones de
+reseñas que han recibido, para responder a cuatro preguntas: cómo ha crecido la actividad, quién
+controla la oferta, dónde se concentra y qué determina el precio de una noche.
+
+<p align="center">
+  <img src="figures/00_mapa_anuncios.png" width="80%" /><br>
+  <em>Ubicación de los anuncios de Airbnb en el municipio de Madrid. En rojo, pisos enteros; en
+  verde, habitaciones privadas. Fuente: <a href="https://insideairbnb.com/madrid/">Inside Airbnb</a>.</em>
+</p>
 
 ## Hallazgos principales
 
@@ -18,7 +34,7 @@ con datos abiertos de [Inside Airbnb](https://insideairbnb.com/madrid/).
    toda la oferta está en 11 de los 128 barrios.
 4. **A igualdad de piso, los grandes gestores cobran un 12 % más.** Comparando pisos con la
    misma capacidad, dormitorios, baños, ubicación y valoración, los anfitriones con más de 20
-   anuncios piden un 12,5 % más por noche que los particulares (IC 95 %: 10–15 %).
+   anuncios piden un 11,8 % más por noche que los particulares (IC 95 %: 9–14 %).
 5. **Menos de la mitad de los anuncios declara un número de registro.** El 42 % muestra un
    número de licencia, el 47 % no declara nada y el 10 % se declara exento. Los grandes
    gestores declaran número más a menudo (55 %) que los particulares (36 %).
@@ -58,7 +74,7 @@ El peso de los anfitriones profesionales (más de cinco anuncios) también aumen
 
 | Perfil | Anfitriones | Anuncios | % de anuncios | % de ingresos estimados |
 |---|---:|---:|---:|---:|
-| Particular (1 anuncio) | 6.119 | 6.119 | 26 % | 20 % |
+| Particular (1 anuncio) | 6.119 | 6.119 | 26 % | 21 % |
 | Pequeño (2–5) | 1.976 | 5.429 | 23 % | 26 % |
 | Mediano (6–20) | 487 | 4.620 | 20 % | 24 % |
 | Gran gestor (más de 20) | 122 | 6.941 | 30 % | 29 % |
@@ -82,17 +98,17 @@ el 41 % de los anuncios. Sol (2.869 anuncios por km²), Embajadores (2.338) y Un
 
 ![Regresión del precio](figures/06_precio_regresion.png)
 
-Regresión lineal del logaritmo del precio de los pisos enteros (n = 11.994, R² = 0,42, errores
+Regresión lineal del logaritmo del precio de los pisos enteros (n = 12.014, R² = 0,41, errores
 robustos HC3). Cada punto es el efecto sobre el precio de una característica, manteniendo
 fijas las demás:
 
-- **Ubicación:** a más de 6 km de Sol, un piso cuesta un 30 % menos que uno equivalente a
-  menos de 1 km; entre 3 y 6 km, un 24 % menos.
+- **Ubicación:** a más de 6 km de Sol, un piso cuesta un 31 % menos que uno equivalente a
+  menos de 1 km; entre 3 y 6 km, un 25 % menos.
 - **Tamaño:** cada baño adicional suma un 17 %; cada dormitorio, un 10 %; cada plaza, un 7 %.
-- **Calidad:** cada punto de valoración (sobre 5) suma un 10 %, y ser superanfitrión, un 5 %.
-- **Quién lo gestiona:** los grandes gestores cobran un 12,5 % más que los particulares por
+- **Calidad:** cada punto de valoración (sobre 5) suma un 9 %, y ser superanfitrión, un 5 %.
+- **Quién lo gestiona:** los grandes gestores cobran un 11,8 % más que los particulares por
   un piso equivalente. Sin controlar las características, la diferencia es menor (182 € frente
-  a 172 € de mediana, un 6 %): sus pisos están algo más lejos de Sol, tienen peor valoración
+  a 173 € de mediana, un 5 %): sus pisos están algo más lejos de Sol, tienen peor valoración
   (4,55 frente a 4,73) y se alquilan más por meses, y eso esconde parte de la prima.
 - **Alquiler por meses** (30 noches o más): un 38 % más barato por noche.
 
@@ -128,9 +144,11 @@ en Airbnb no implica que el piso sea ilegal: aquí solo se analiza lo que public
 - **Datos:** archivo detallado de anuncios (`listings.csv.gz`, recogido entre el 19 y el 22 de
   septiembre de 2026), reseñas (`reviews.csv.gz`) y límites de los barrios
   (`neighbourhoods.geojson`), todos de Inside Airbnb.
-- **Precio válido:** se descartan los precios de menos de 15 € y, por encima de 1.000 €, las
-  habitaciones y los anuncios sin reseñas en el último año, que son precios de relleno para
-  bloquear reservas. Se conservan los pisos de lujo activos. Quedan 18.659 anuncios con precio.
+- **Precio:** 4.324 anuncios no publican precio, casi todos con el calendario cerrado o sin
+  actividad reciente. Del resto se descartan solo los 20 precios de menos de 15 €; los precios
+  altos se conservan todos, incluidos los 164 de más de 1.000 €. Quedan 18.765 anuncios con
+  precio. Como el análisis usa medianas y el logaritmo del precio, los valores extremos apenas
+  influyen en los resultados.
 - **Anuncio activo:** al menos una reseña en los últimos 12 meses (16.115 anuncios).
 - **Perfil del anfitrión:** según su número de anuncios en Madrid
   (`calculated_host_listings_count`).
