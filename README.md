@@ -127,7 +127,7 @@ de 1 km, frente a 18.220 € a más de 6 km.
 noche por las noches ocupadas, $I = P \times O$. Al tomar logaritmos, el producto se convierte en
 una suma, $\ln I = \ln P + \ln O$, y la varianza se puede repartir entre los dos factores:
 
-$$\mathrm{Var}(\ln I) = \mathrm{Var}(\ln P) + \mathrm{Var}(\ln O) + 2\,\mathrm{Cov}(\ln P, \ln O)$$
+$$\mathrm{Var}(\ln I) = \mathrm{Var}(\ln P) + \mathrm{Var}(\ln O) + 2\ \mathrm{Cov}(\ln P, \ln O)$$
 
 En los 11.261 pisos enteros activos con ocupación estimada, la **ocupación explica el 82 %** de
 la varianza de los ingresos, el **precio el 23 %**, y la covarianza resta un 5 %. El precio y
@@ -186,7 +186,7 @@ porcentuales. El modelo predice bien incluso a los mayores gestores:
 
 **Qué significa.**
 - Cada vez que se duplica el número de anuncios, la proporción de anfitriones que llega a esa
-  cifra se divide por $2^{\alpha-1} \approx 2{,}4$.
+  cifra se divide por $2^{\alpha-1}$, es decir, por unos 2,4.
 - Con $2 < \alpha < 3$, la media existe pero la varianza teórica es infinita. Por eso la media
   de anuncios por anfitrión (2,65) describe mal a casi todos: la mediana es 1, y unos pocos
   gestores enormes tiran de la media hacia arriba.
